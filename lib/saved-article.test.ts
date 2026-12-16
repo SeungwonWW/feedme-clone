@@ -19,6 +19,12 @@ describe("parseSaveInput", () => {
     expect(parseSaveInput(valid)).toEqual(valid);
   });
 
+  test("#fragment만 다른 주소는 같은 글로 보고 fragment를 떼어 저장한다", () => {
+    expect(parseSaveInput({ ...valid, url: "https://a.com/post#intro" }).url).toBe(
+      "https://a.com/post",
+    );
+  });
+
   test("저자와 제목이 비어 있어도 저장할 수 있다", () => {
     expect(parseSaveInput({ ...valid, title: "", author: "" })).toMatchObject({
       title: "",

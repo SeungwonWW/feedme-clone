@@ -61,9 +61,9 @@ export default async function ArticlesPage() {
             const title = a.title || domainOf(a.url);
             return (
               <li key={a.id}>
-                <Card className="flex-row items-center justify-between gap-3 px-6 py-4">
-                  <Link href={`/articles/${a.id}`} className="flex min-w-0 flex-col gap-1">
-                    <span className="truncate font-medium">{title}</span>
+                <Card className="flex-col items-start justify-between gap-3 px-6 py-4 sm:flex-row sm:items-center">
+                  <Link href={`/articles/${a.id}`} className="flex min-w-0 flex-col gap-1 break-words">
+                    <span className="font-medium break-words">{title}</span>
                     <span className="flex flex-wrap gap-x-2 text-sm text-muted-foreground">
                       <span>{domainOf(a.url)}</span>
                       <span aria-hidden>·</span>

@@ -27,7 +27,10 @@ export function parseSaveInput(body: unknown): SaveInput {
   if (typeof b.url !== "string") throw new SaveInputError("url expected");
   let url: string;
   try {
-    url = parseTargetUrl(b.url).href;
+    const parsed = parseTargetUrl(b.url);
+    // 같은 페이지의 #fragment만 다른 주소가 두 항목이 되지 않게 뗀다.
+    parsed.hash = "";
+    url = parsed.href;
   } catch {
     throw new SaveInputError("invalid url");
   }
