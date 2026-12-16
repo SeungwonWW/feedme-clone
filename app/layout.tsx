@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Inter } from "next/font/google";
+import { Suspense } from "react";
 import "./globals.css";
+import { AuthNav } from "@/components/auth-nav";
 import { ThemeProvider } from "@/components/theme-provider";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Toaster } from "@/components/ui/sonner";
@@ -35,7 +37,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 </span>
                 Feedme
               </div>
-              <ThemeToggle />
+              <div className="flex items-center gap-1">
+                <Suspense fallback={null}>
+                  <AuthNav />
+                </Suspense>
+                <ThemeToggle />
+              </div>
             </header>
             <main className="flex flex-col gap-6">{children}</main>
           </div>
