@@ -19,6 +19,9 @@ export async function AuthNav() {
 
   return (
     <>
+      <Link href="/articles" className={buttonVariants({ variant: "ghost", size: "sm" })}>
+        내 글
+      </Link>
       <Link href="/settings" className={buttonVariants({ variant: "ghost", size: "sm" })}>
         설정
       </Link>

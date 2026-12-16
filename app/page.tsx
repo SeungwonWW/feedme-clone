@@ -1,6 +1,10 @@
 import { Converter } from "@/components/converter";
+import { createClient } from "@/lib/supabase/server";
 
-export default function Home() {
+export default async function Home() {
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getClaims();
+
   return (
     <>
       <section className="flex flex-col gap-2 py-4">
@@ -11,7 +15,7 @@ export default function Home() {
           URL을 붙여넣으면 광고와 메뉴를 걷어 낸 본문만 Markdown으로 정리합니다.
         </p>
       </section>
-      <Converter />
+      <Converter signedIn={Boolean(data?.claims)} />
     </>
   );
 }
