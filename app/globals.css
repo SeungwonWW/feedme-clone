@@ -128,3 +128,28 @@
     @apply font-sans;
   }
 }
+/* 결과 Markdown 본문. semantic token만 써서 라이트와 다크 모두에서 읽힌다. */
+.markdown-view {
+  @apply text-[0.95rem] leading-7 text-foreground break-words;
+}
+.markdown-view > :first-child { @apply mt-0; }
+.markdown-view :is(p, ul, ol, pre, blockquote, table) { @apply my-4; }
+.markdown-view :is(h1, h2, h3, h4) { @apply mt-8 mb-3 font-heading font-semibold tracking-tight; }
+.markdown-view h1 { @apply text-2xl; }
+.markdown-view h2 { @apply text-xl; }
+.markdown-view h3 { @apply text-lg; }
+.markdown-view ul { @apply list-disc pl-6; }
+.markdown-view ol { @apply list-decimal pl-6; }
+.markdown-view li { @apply my-1; }
+.markdown-view li:has(> input[type="checkbox"]) { @apply list-none; }
+.markdown-view li > input[type="checkbox"] { @apply mr-2 align-middle; }
+.markdown-view a { @apply font-medium underline underline-offset-4 decoration-muted-foreground hover:decoration-foreground; }
+.markdown-view blockquote { @apply border-l-2 border-border pl-4 text-muted-foreground; }
+.markdown-view code { @apply rounded-md bg-muted px-1.5 py-0.5 font-mono text-[0.9em]; }
+.markdown-view pre { @apply overflow-x-auto rounded-lg border border-border bg-muted p-4 text-sm leading-6; }
+.markdown-view pre code { @apply bg-transparent p-0 text-[1em]; }
+.markdown-view img { @apply my-4 h-auto max-w-full rounded-lg; }
+.markdown-view hr { @apply my-8 border-border; }
+.markdown-view table { @apply block w-full overflow-x-auto text-sm; }
+.markdown-view :is(th, td) { @apply border border-border px-3 py-1.5 text-left; }
+.markdown-view th { @apply bg-muted font-medium; }
