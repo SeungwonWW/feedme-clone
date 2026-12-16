@@ -12,6 +12,7 @@ import { useMemo, useRef, useState } from "react";
 
 import { ExportPanel } from "@/components/export-panel";
 import { MarkdownView } from "@/components/markdown-view";
+import { SaveArticle } from "@/components/save-article";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -49,7 +50,7 @@ interface Problem {
 
 const EXAMPLE_URL = "https://stephango.com/file-over-app";
 
-export function Converter() {
+export function Converter({ signedIn = false }: { signedIn?: boolean }) {
   const [url, setUrl] = useState("");
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<Converted | null>(null);
@@ -259,6 +260,7 @@ export function Converter() {
                 {resultDocument.length.toLocaleString("ko-KR")}자
               </Badge>
             </div>
+            <SaveArticle signedIn={signedIn} article={result} />
           </CardHeader>
           <Separator />
           <div className="p-6">
